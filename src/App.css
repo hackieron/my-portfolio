@@ -1469,3 +1469,25 @@ nav a.is-active {
     padding: 12px 20px 14px;
   }
 }
+
+/* =========================
+   LOGO
+========================= */
+
+.logo-mark {
+  color: var(--mint);
+}
+
+.logo-cursor {
+  animation: caret-blink 1.2s steps(1) infinite;
+}
+
+.brand:hover .logo-cursor {
+  animation-duration: 0.4s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo-cursor {
+    animation: none;
+  }
+}

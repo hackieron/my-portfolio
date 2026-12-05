@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { motion, useScroll, useSpring } from "framer-motion";
-import { FaTerminal } from "react-icons/fa";
+import Logo from "./Logo";
 
 const LINKS = [
   { id: "about", label: "About" },
@@ -34,10 +34,10 @@ function NavBar() {
 
   return (
     <header className="topbar">
-      <div className="brand">
-        <FaTerminal size={18} />
+      <a href="#about" className="brand" aria-label="kieron.dev, back to top">
+        <Logo />
         <span>kieron.dev</span>
-      </div>
+      </a>
 
       <div className="topbar-status">
         <span className="status-dot"></span>
