@@ -56,7 +56,7 @@ function Hero() {
           </a>
 
           <a
-            href="mailto:albaniakier@email.com"
+            href="mailto:albaniakier@gmail.com"
             aria-label="Email"
           >
             <FaEnvelope size={19} />
