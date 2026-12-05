@@ -37,7 +37,7 @@ function Contact() {
                 () => {
                     setStatus("FAILED TO SEND MESSAGE.");
 
-                    toast.error(import.meta.env.VITE_EMAILJS_SERVICE_ID);
+                    toast.error("Message not sent. Check your connection and try again, or email me directly.");
                 }
             );
     };
@@ -81,11 +81,11 @@ function Contact() {
                         </p>
 
                         <div className="contact-details">
-                            <a href="mailto:albaniakier@email.com">
+                            <a href="mailto:albaniakier@gmail.com">
                                 <span className="detail-icon"><FaEnvelope size={12} /></span>
-                                albaniakier@email.com
+                                albaniakier@gmail.com
                             </a>
-                            <a href="tel:+639XXXXXXXXX">
+                            <a href="tel:+639262711181">
                                 <span className="detail-icon"><FaPhone size={12} /></span>
                                 +63 926 271 1181
                             </a>
