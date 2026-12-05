@@ -87,7 +87,8 @@ nav a {
   transition: 0.2s ease;
 }
 
-nav a:hover {
+nav a:hover,
+nav a.is-active {
   color: var(--mint-light);
 }
 
@@ -153,14 +154,20 @@ nav a:hover {
 }
 
 .terminal-content {
+  height: 360px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+  cursor: text;
   padding: 28px;
-  font-family: "Courier New", monospace;
+  font-family: "JetBrains Mono", "Courier New", monospace;
   font-size: 13px;
   line-height: 1.7;
 }
 
 .terminal-content p {
   margin: 7px 0;
+  white-space: pre-wrap;
   color: var(--muted);
 }
 
@@ -1314,5 +1321,151 @@ nav a:hover {
 
   .project-number {
     padding-top: 0;
+  }
+}
+
+/* =========================
+   INTERACTIVE TERMINAL
+========================= */
+
+.caret {
+  display: inline-block;
+  width: 0.6em;
+  height: 1.1em;
+  margin-left: 2px;
+  vertical-align: text-bottom;
+  background: var(--mint);
+  animation: caret-blink 1s steps(1) infinite;
+}
+
+@keyframes caret-blink {
+  50% { opacity: 0; }
+}
+
+.terminal-error {
+  color: #fb7185 !important;
+}
+
+.terminal-prompt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 7px;
+}
+
+.terminal-prompt input {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--text);
+  caret-color: var(--mint);
+  font: inherit;
+}
+
+.terminal-prompt input::placeholder {
+  color: rgba(141, 166, 161, 0.45);
+}
+
+.terminal-window:focus-within {
+  border-color: rgba(46, 211, 183, 0.4);
+}
+
+.terminal-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px 28px 16px;
+  border-top: 1px solid var(--border);
+  animation: chips-in 0.4s ease-out;
+}
+
+.terminal-chips button {
+  padding: 5px 10px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: rgba(46, 211, 183, 0.04);
+  color: var(--muted);
+  font: 12px "JetBrains Mono", "Courier New", monospace;
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.terminal-chips button::before {
+  content: "$ ";
+  color: var(--mint);
+}
+
+.terminal-chips button:hover,
+.terminal-chips button:focus-visible {
+  color: var(--text);
+  border-color: rgba(46, 211, 183, 0.45);
+  outline: none;
+}
+
+@keyframes chips-in {
+  from { opacity: 0; transform: translateY(6px); }
+}
+
+/* =========================
+   SCROLL PROGRESS + CURSOR GRID
+========================= */
+
+.topbar {
+  position: sticky;
+}
+
+.scroll-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--mint-dark), var(--mint-light));
+  box-shadow: 0 0 12px rgba(46, 211, 183, 0.6);
+  transform-origin: 0 50%;
+}
+
+.cursor-grid {
+  --mx: 30vw;
+  --my: 40vh;
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(94, 234, 212, 0.35) 1px, transparent 1.5px);
+  background-size: 22px 22px;
+  -webkit-mask-image: radial-gradient(260px circle at var(--mx) var(--my), #000, transparent 75%);
+  mask-image: radial-gradient(260px circle at var(--mx) var(--my), #000, transparent 75%);
+}
+
+.desktop main {
+  position: relative;
+  z-index: 1;
+}
+
+.desktop section[id] {
+  scroll-margin-top: 80px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .caret,
+  .terminal-chips {
+    animation: none;
+  }
+}
+
+@media (max-width: 800px) {
+  .terminal-content {
+    height: auto;
+    min-height: 330px;
+    max-height: 420px;
+    padding: 20px;
+  }
+
+  .terminal-chips {
+    padding: 12px 20px 14px;
   }
 }
